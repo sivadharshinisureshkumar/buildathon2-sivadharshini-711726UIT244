@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Guestbook</title>
+    <style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  form { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  input, textarea, button { font-size: 16px; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+  button { background: #2f6fed; color: white; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>📖 Buildathon Guestbook</h1>
+    <form action="/sign" method="post">
+    <input name="name" placeholder="Your name" required>
+    <textarea name="message" placeholder="Write something nice…" required></textarea>
+    <button type="submit">Sign the guestbook</button>
+  </form>
+  <p><a href="/about">About</a> · <a href="/hello/Buildathon">Say hello</a></p>
+    <h2>Messages ({{ messages|length }})</h2>
+  {% for m in messages|reverse %}
+    <p><strong>{{ m.name }}</strong>: {{ m.message }}</p>
+  {% else %}
+    <p>No messages yet. Be the first!</p>
+  {% endfor %}
+</body>
+</html>
