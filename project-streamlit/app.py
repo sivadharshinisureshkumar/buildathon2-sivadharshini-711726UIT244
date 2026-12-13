@@ -8,52 +8,40 @@ Run (terminal inside the project-streamlit folder):
 This boilerplate already works: you type something, click Add, and it shows a list.
 Keep the 7-part structure, and replace the example parts with YOUR idea.
 """
+
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+st.title("Student Marks Management System")
 
+st.header("Enter Student Details")
 
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
-if "entries" not in st.session_state:
-    st.session_state.entries = []
+name = st.text_input("Student Name")
+reg_no = st.text_input("Register Number")
 
+st.subheader("Enter Marks")
 
-# ---------- 3. Sidebar (optional) ----------
-with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
+m1 = st.number_input("Tamil", 0, 100)
+m2 = st.number_input("English", 0, 100)
+m3 = st.number_input("Python", 0, 100)
 
+if st.button("Calculate Result"):
 
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
+    total = m1 + m2 + m3
+    percentage = total / 3
 
-
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
-
-
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
+    if percentage >= 90:
+        grade = "A"
+    elif percentage >= 75:
+        grade = "B"
+    elif percentage >= 50:
+        grade = "C"
     else:
-        st.warning("Please type something first.")
+        grade = "Fail"
 
+    st.success("Result Generated!")
 
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
-else:
-    st.info("Nothing yet. Add something above!")
+    st.write("Student Name:", name)
+    st.write("Register Number:", reg_no)
+    st.write("Total Marks:", total)
+    st.write("Percentage:", percentage)
+    st.write("Grade:", grade)
